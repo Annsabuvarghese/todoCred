@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Add a new task</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="task" placeholder="Enter the task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Tasks remaining</h3>
+    <ul>
+        {% for i in tasks %}
+        <li>
+            <span>{{ i.task }}</span>
+        </li>
+        
+
+        <span>
+            <a href="{% url 'update_task' i.id %}">Edit</a>
+            <a href="{% url 'delete_task' i.id %}">Delete</a>
+            <a href="{% url 'strike_task' i.id %}">Completed</a>
+        </span>
+        {% endfor %}
+    </ul>
+</body>
+</html>
